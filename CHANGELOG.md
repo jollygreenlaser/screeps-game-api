@@ -1,6 +1,11 @@
 Unreleased
 ==========
 
+### Bugfixes:
+
+- Fix `Nuke::launch_room_name` reading a property that doesn't exist and always returning
+  `undefined`
+
 0.25.0 (2026-12-16)
 ===================
 

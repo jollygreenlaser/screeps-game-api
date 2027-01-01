@@ -23,7 +23,7 @@ extern "C" {
     /// The name of the room the nuke was fired from.
     ///
     /// [Screeps documentation](https://docs.screeps.com/api/#Nuke.launchRoomName)
-    #[wasm_bindgen(method, getter)]
+    #[wasm_bindgen(method, getter = launchRoomName)]
     pub fn launch_room_name(this: &Nuke) -> JsString;
 
     /// Ticks until the nuke lands.
