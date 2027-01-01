@@ -1,6 +1,11 @@
 Unreleased
 ==========
 
+### Breaking:
+
+- Add `room_name` argument to `game::market::get_all_orders`, limiting the result to orders
+  that a terminal in the room can deal with on the current tick
+
 0.25.0 (2026-12-16)
 ===================
 

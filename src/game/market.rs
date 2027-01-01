@@ -47,7 +47,7 @@ extern "C" {
     fn extend_order(order_id: &JsString, add_amount: u32) -> i8;
 
     #[wasm_bindgen(js_namespace = ["Game"], js_class = "market", static_method_of = Market, js_name = getAllOrders)]
-    fn get_all_orders(filter: Option<&LodashFilter>) -> Array;
+    fn get_all_orders(filter: Option<&LodashFilter>, room_name: Option<&JsString>) -> Array;
 
     #[wasm_bindgen(js_namespace = ["Game"], js_class = "market", static_method_of = Market, js_name = getHistory)]
     fn get_history(resource: Option<ResourceType>) -> Option<Array>;
@@ -167,13 +167,14 @@ pub fn extend_order(order_id: &JsString, add_amount: u32) -> Result<(), ExtendOr
 
 /// Get all [`Order`]s on the market, with an optional
 /// filter. Note that a `resourceType` filter has special handling in the engine
-/// to be more efficient ([source]).
+/// to be more efficient ([source]). If a room name is given, only orders that
+/// a terminal in that room can deal with on the current tick are returned.
 ///
 /// [Screeps documentation](https://docs.screeps.com/api/#Game.market.getAllOrders)
 ///
 /// [source]: https://github.com/screeps/engine/blob/f7a09e637c20689084fcf4eb43eacdfd51d31476/src/game/market.js#L37
-pub fn get_all_orders(filter: Option<&LodashFilter>) -> Vec<Order> {
-    Market::get_all_orders(filter)
+pub fn get_all_orders(filter: Option<&LodashFilter>, room_name: Option<RoomName>) -> Vec<Order> {
+    Market::get_all_orders(filter, room_name.map(JsString::from).as_ref())
         .iter()
         .map(Into::into)
         .collect()
