@@ -63,9 +63,9 @@ pub fn describe_exits(room_name: RoomName) -> Option<JsHashMap<Direction, RoomNa
         .map(JsHashMap::from)
 }
 
-/// Get the distance used for range calculations between two rooms,
-/// optionally setting `continuous` to true to consider the world borders to
-/// wrap around, which is used for terminal calculations.
+/// Get the distance used for range calculations between two rooms. Setting
+/// `continuous` to true considers the world borders to wrap around, which is
+/// deprecated by the game and no longer used for terminal calculations.
 ///
 /// [Screeps documentation](https://docs.screeps.com/api/#Game.map.getRoomLinearDistance)
 pub fn get_room_linear_distance(from_room: RoomName, to_room: RoomName, continuous: bool) -> u32 {
