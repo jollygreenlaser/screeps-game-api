@@ -1,6 +1,10 @@
 Unreleased
 ==========
 
+### Additions:
+
+- Add `Flag::secondary_color`
+
 0.25.0 (2026-12-16)
 ===================
 

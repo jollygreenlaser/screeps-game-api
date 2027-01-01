@@ -27,6 +27,9 @@ extern "C" {
     #[wasm_bindgen(method, getter)]
     pub fn color(this: &Flag) -> Color;
 
+    #[wasm_bindgen(method, getter = secondaryColor)]
+    pub fn secondary_color(this: &Flag) -> Color;
+
     /// A shortcut to `Memory.flags[flag.name]`.
     ///
     /// [Screeps documentation](https://docs.screeps.com/api/#Flag.memory)
