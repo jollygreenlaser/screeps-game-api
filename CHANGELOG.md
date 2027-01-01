@@ -1,6 +1,11 @@
 Unreleased
 ==========
 
+### Bugfixes:
+
+- Fix `RoomPosition::set_room_name`, `RoomPosition::set_x`, and `RoomPosition::set_y` not
+  taking the value to set, which failed in wasm-bindgen when used
+
 0.25.0 (2026-12-16)
 ===================
 

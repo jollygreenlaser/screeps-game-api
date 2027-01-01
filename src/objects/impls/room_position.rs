@@ -32,7 +32,7 @@ extern "C" {
     ///
     /// [Screeps documentation](https://docs.screeps.com/api/#RoomPosition.roomName)
     #[wasm_bindgen(method, setter = roomName)]
-    pub fn set_room_name(this: &RoomPosition) -> JsString;
+    pub fn set_room_name(this: &RoomPosition, val: &JsString);
 
     /// X coordinate of the position within the room.
     ///
@@ -44,7 +44,7 @@ extern "C" {
     ///
     /// [Screeps documentation](https://docs.screeps.com/api/#RoomPosition.x)
     #[wasm_bindgen(method, setter)]
-    pub fn set_x(this: &RoomPosition) -> u8;
+    pub fn set_x(this: &RoomPosition, val: u8);
 
     /// Y coordinate of the position within the room.
     ///
@@ -56,7 +56,7 @@ extern "C" {
     ///
     /// [Screeps documentation](https://docs.screeps.com/api/#RoomPosition.y)
     #[wasm_bindgen(method, setter)]
-    pub fn set_y(this: &RoomPosition) -> u8;
+    pub fn set_y(this: &RoomPosition, val: u8);
 
     // todo, get this as native
     /// Gets the efficient internal i32 representation of the position.
