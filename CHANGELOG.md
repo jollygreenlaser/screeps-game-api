@@ -1,6 +1,13 @@
 Unreleased
 ==========
 
+### Bugfixes:
+
+- Catch the exception thrown by `RoomPosition::find_closest_by_path`,
+  `RoomPosition::find_closest_by_range`, `RoomPosition::find_in_range`,
+  `RoomPosition::find_path_to`, and `RoomPosition::find_path_to_xy` when the room is not
+  visible, returning an empty result instead
+
 0.25.0 (2026-12-16)
 ===================
 

@@ -85,44 +85,44 @@ extern "C" {
     ) -> Result<JsValue, JsValue>;
 
     // todo FindOptions
-    #[wasm_bindgen(method, js_name = findClosestByPath)]
+    #[wasm_bindgen(method, catch, js_name = findClosestByPath)]
     fn find_closest_by_path_internal(
         this: &RoomPosition,
         goal: Find,
         options: Option<&Object>,
-    ) -> Option<Object>;
+    ) -> Result<Option<Object>, JsValue>;
 
     // todo FindOptions
-    #[wasm_bindgen(method, js_name = findClosestByRange)]
+    #[wasm_bindgen(method, catch, js_name = findClosestByRange)]
     fn find_closest_by_range_internal(
         this: &RoomPosition,
         goal: Find,
         options: Option<&Object>,
-    ) -> Option<Object>;
+    ) -> Result<Option<Object>, JsValue>;
 
     // todo FindOptions
-    #[wasm_bindgen(method, js_name = findInRange)]
+    #[wasm_bindgen(method, catch, js_name = findInRange)]
     fn find_in_range_internal(
         this: &RoomPosition,
         goal: Find,
         range: u8,
         options: Option<&Object>,
-    ) -> Option<Array>;
+    ) -> Result<Option<Array>, JsValue>;
 
-    #[wasm_bindgen(method, js_name = findPathTo)]
+    #[wasm_bindgen(method, catch, js_name = findPathTo)]
     fn find_path_to_internal(
         this: &RoomPosition,
         target: &JsValue,
         options: Option<&Object>,
-    ) -> JsValue;
+    ) -> Result<JsValue, JsValue>;
 
-    #[wasm_bindgen(method, js_name = findPathTo)]
+    #[wasm_bindgen(method, catch, js_name = findPathTo)]
     fn find_path_to_xy_internal(
         this: &RoomPosition,
         x: u8,
         y: u8,
         options: Option<&Object>,
-    ) -> JsValue;
+    ) -> Result<JsValue, JsValue>;
 
     /// Get the [`Direction`] toward a position or room object.
     ///
@@ -282,6 +282,8 @@ impl RoomPosition {
         T: FindConstant,
     {
         self.find_closest_by_path_internal(find.find_code(), options)
+            .ok()
+            .flatten()
             .map(|reference| T::convert_and_check_item(reference.into()))
     }
 
@@ -298,6 +300,8 @@ impl RoomPosition {
         T: FindConstant,
     {
         self.find_closest_by_range_internal(find.find_code(), None)
+            .ok()
+            .flatten()
             .map(|reference| T::convert_and_check_item(reference.into()))
     }
 
@@ -314,6 +318,8 @@ impl RoomPosition {
         T: FindConstant,
     {
         self.find_in_range_internal(find.find_code(), range, None)
+            .ok()
+            .flatten()
             .map(|arr| arr.iter().map(T::convert_and_check_item).collect())
             .unwrap_or_default()
     }
@@ -332,14 +338,12 @@ impl RoomPosition {
 
         if let Some(options) = options {
             options.into_js_options(|js_options| {
-                serde_wasm_bindgen::from_value(
+                path_from_result(
                     self.find_path_to_internal(&target, Some(js_options.unchecked_ref())),
                 )
-                .expect("invalid path from RoomPosition.findPathTo")
             })
         } else {
-            serde_wasm_bindgen::from_value(self.find_path_to_internal(&target, None))
-                .expect("invalid path from RoomPosition.findPathTo")
+            path_from_result(self.find_path_to_internal(&target, None))
         }
     }
 
@@ -359,16 +363,14 @@ impl RoomPosition {
     {
         if let Some(options) = options {
             options.into_js_options(|js_options| {
-                serde_wasm_bindgen::from_value(self.find_path_to_xy_internal(
+                path_from_result(self.find_path_to_xy_internal(
                     x.into(),
                     y.into(),
                     Some(js_options.unchecked_ref()),
                 ))
-                .expect("invalid path from RoomPosition.findPathTo")
             })
         } else {
-            serde_wasm_bindgen::from_value(self.find_path_to_xy_internal(x.into(), y.into(), None))
-                .expect("invalid path from RoomPosition.findPathTo")
+            path_from_result(self.find_path_to_xy_internal(x.into(), y.into(), None))
         }
     }
 
@@ -400,6 +402,15 @@ impl RoomPosition {
                 .unwrap_or_else(Vec::new)),
             Err(_) => Err(ErrorCode::NotInRange),
         }
+    }
+}
+
+fn path_from_result(result: Result<JsValue, JsValue>) -> Path {
+    match result {
+        Ok(path) => {
+            serde_wasm_bindgen::from_value(path).expect("invalid path from RoomPosition.findPathTo")
+        }
+        Err(_) => Path::Vectorized(Vec::new()),
     }
 }
 
